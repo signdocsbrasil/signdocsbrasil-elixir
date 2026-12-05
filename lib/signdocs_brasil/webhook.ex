@@ -2,8 +2,8 @@ defmodule SignDocsBrasil.Webhook do
   @moduledoc """
   Verificação da assinatura das entregas de webhook.
 
-  Cada entrega traz os cabeçalhos `X-Signature` (HMAC-SHA256 em hexadecimal
-  minúsculo) e `X-Timestamp` (segundos Unix). A entrada assinada é
+  Cada entrega traz os cabeçalhos `X-SignDocs-Signature` (HMAC-SHA256 em hexadecimal
+  minúsculo) e `X-SignDocs-Timestamp` (segundos Unix). A entrada assinada é
   `"{timestamp}.{corpo bruto}"` e a chave é o `secret` devolvido no cadastro
   do webhook. Entregas com timestamp fora da tolerância (padrão 300 s) são
   recusadas, o que impede a reapresentação de entregas antigas.
@@ -30,8 +30,8 @@ defmodule SignDocsBrasil.Webhook do
 
       # controller
       def signdocs(conn, params) do
-        [signature] = Plug.Conn.get_req_header(conn, "x-signature")
-        [timestamp] = Plug.Conn.get_req_header(conn, "x-timestamp")
+        [signature] = Plug.Conn.get_req_header(conn, "x-signdocs-signature")
+        [timestamp] = Plug.Conn.get_req_header(conn, "x-signdocs-timestamp")
         secret = Application.fetch_env!(:my_app, :signdocs_webhook_secret)
 
         if SignDocsBrasil.Webhook.verify(conn.assigns.raw_body, signature, timestamp, secret) do

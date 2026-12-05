@@ -211,7 +211,7 @@ SignDocsBrasil.SigningSessions.stream(client, status: "COMPLETED", limit: 50)
 webhook["secret"]  # devolvido uma única vez: guarde num cofre de segredos
 ```
 
-Verificação da entrega (cabeçalhos `X-Signature` e `X-Timestamp`, HMAC-SHA256
+Verificação da entrega (cabeçalhos `X-SignDocs-Signature` e `X-SignDocs-Timestamp`, HMAC-SHA256
 sobre `"{timestamp}.{corpo bruto}"`, tolerância padrão de 300 s, comparação em
 tempo constante):
 
@@ -239,8 +239,8 @@ plug Plug.Parsers,
 
 # no controller:
 def signdocs(conn, params) do
-  [signature] = Plug.Conn.get_req_header(conn, "x-signature")
-  [timestamp] = Plug.Conn.get_req_header(conn, "x-timestamp")
+  [signature] = Plug.Conn.get_req_header(conn, "x-signdocs-signature")
+  [timestamp] = Plug.Conn.get_req_header(conn, "x-signdocs-timestamp")
   secret = Application.fetch_env!(:my_app, :signdocs_webhook_secret)
 
   if SignDocsBrasil.Webhook.verify(conn.assigns.raw_body, signature, timestamp, secret) do
