@@ -77,7 +77,8 @@ defmodule SignDocsBrasil.HTTP do
   end
 
   defp handle_error_status(state, %Error{status: status} = err) do
-    if status in @retry_statuses and (state.retry_allowed? or err.retryable),
+    # 429 sempre pode ser repetido: a API recusa antes de gravar qualquer coisa.
+    if status in @retry_statuses and (state.retry_allowed? or err.retryable or status == 429),
       do: maybe_retry(state, err, err.retry_after),
       else: {:error, err}
   end

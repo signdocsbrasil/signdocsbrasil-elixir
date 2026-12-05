@@ -45,6 +45,12 @@ defmodule SignDocsBrasil.RetryTest do
     assert slept() == []
   end
 
+  test "429 em POST sem chave é repetido (a API recusa antes de gravar)" do
+    stub(sequence([fail("error-429"), ok_fun()]))
+    assert {:ok, _} = SigningSessions.cancel(new_client(), "ss-1")
+    assert length(requests()) == 2
+  end
+
   test "POST com chave é repetido mantendo a mesma chave" do
     stub(
       sequence([
