@@ -1,0 +1,24 @@
+{
+  "description": "Resend OTP re-routed to a different channel (email) — only honored when otpChannelSelectable",
+  "input": {
+    "sessionId": "sess-uuid-001",
+    "channel": "email"
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/signing-sessions/sess-uuid-001/resend-otp",
+    "body": {
+      "channel": "email"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "sessionId": "sess-uuid-001",
+      "status": "ACTIVE",
+      "currentStep": { "stepId": "step-uuid-003", "type": "OTP_VERIFY", "status": "STARTED" },
+      "message": "OTP resent",
+      "channel": "email"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Advance (accept) with a signer-chosen OTP channel — sends the first code via SMS",
+  "input": {
+    "sessionId": "sess-uuid-001",
+    "action": "accept",
+    "otpChannel": "sms"
+  },
+  "expected_request": {
+    "method": "POST",
+    "path": "/v1/signing-sessions/sess-uuid-001/advance",
+    "body": {
+      "action": "accept",
+      "otpChannel": "sms"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "sessionId": "sess-uuid-001",
+      "status": "ACTIVE",
+      "currentStep": { "stepId": "step-uuid-002", "type": "OTP_CHALLENGE", "status": "COMPLETED" },
+      "nextStep": { "stepId": "step-uuid-003", "type": "OTP_VERIFY" }
+    }
+  }
+}

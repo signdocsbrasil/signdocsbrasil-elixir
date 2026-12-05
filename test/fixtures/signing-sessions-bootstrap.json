@@ -1,0 +1,34 @@
+{
+  "description": "GET signing-session bootstrap for an otpChannelSelectable session with email+SMS available",
+  "input": {
+    "sessionId": "sess-uuid-001"
+  },
+  "expected_request": {
+    "method": "GET",
+    "path": "/v1/signing-sessions/sess-uuid-001"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "sessionId": "sess-uuid-001",
+      "transactionId": "tx-uuid-001",
+      "status": "ACTIVE",
+      "purpose": "DOCUMENT_SIGNATURE",
+      "signer": {
+        "name": "Maria Silva",
+        "maskedEmail": "m***a@example.com",
+        "maskedPhone": "*******8888",
+        "otpChannel": "email",
+        "otpChannelSelectable": true,
+        "availableOtpChannels": ["email", "sms"]
+      },
+      "steps": [
+        { "stepId": "step-uuid-001", "type": "CLICK_ACCEPT", "status": "COMPLETED", "order": 0 },
+        { "stepId": "step-uuid-002", "type": "OTP_CHALLENGE", "status": "PENDING", "order": 1 },
+        { "stepId": "step-uuid-003", "type": "OTP_VERIFY", "status": "PENDING", "order": 2 }
+      ],
+      "locale": "pt-BR",
+      "expiresAt": "2026-06-20T12:00:00.000Z"
+    }
+  }
+}

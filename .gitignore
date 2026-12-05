@@ -1,0 +1,11 @@
+/_build/
+/cover/
+/deps/
+/doc/
+/.fetch
+erl_crash.dump
+*.ez
+signdocs_brasil-*.tar
+/tmp/
+.env
+*.env
